@@ -51,7 +51,7 @@ class MainActivity : Activity() {
         content.addView(label("SOLRACLAB / MOBILE", 11f, blue, true))
         content.addView(label("Centro de desarrollo", 27f, Color.WHITE, true).apply { setPadding(0, dp(8), 0, dp(5)) })
         content.addView(label("Tu ecosistema de proyectos, desde Android.", 14f, muted).apply { setPadding(0, 0, 0, dp(22)) })
-        content.addView(card("SISTEMA INICIAL · VERSIÓN 0.2.0", "SolracLab 3D Engine ya está disponible en el panel web."))
+        content.addView(card("SISTEMA INICIAL · VERSIÓN 0.3.0", "SolracLab 3D Engine ya está disponible en el panel web."))
         content.addView(label("ACCESOS PRINCIPALES", 11f, blue, true).apply { setPadding(0, dp(24), 0, dp(10)) })
         content.addView(actionCard("SolracLab 3D Engine", "Abrir el taller 3D para crear, importar y exportar modelos GLB", "https://solractabmx.github.io/SolracLab/3d/"))
         content.addView(actionCard("Panel web", "Abrir el dashboard de SolracLab", "https://solractabmx.github.io/SolracLab/"))
@@ -60,7 +60,7 @@ class MainActivity : Activity() {
         content.addView(label("MÓDULOS", 11f, blue, true).apply { setPadding(0, dp(24), 0, dp(10)) })
         content.addView(card("Solrac AI", "Asistentes y herramientas inteligentes · Planificado"))
         content.addView(card("Solrac Build", "Compilaciones Debug y Release · Base inicial"))
-        content.addView(card("Solrac 3D Engine", "Modelado procedural y exportación GLB · Primera versión"))
+        content.addView(card("Solrac 3D Engine", "Modelado avanzado, mallas y exportación GLB · v0.3.0"))
         content.addView(card("Solrac Cloud", "APIs y almacenamiento · Planificado"))
         content.addView(card("Solrac Store", "Distribución de aplicaciones · Planificado"))
         content.addView(label("SolracLab · solractabmx · 2026", 12f, muted).apply { gravity = Gravity.CENTER; setPadding(0, dp(28), 0, dp(10)) })
@@ -85,7 +85,7 @@ class MainActivity : Activity() {
         val box = card(title, description)
         box.addView(Button(this).apply {
             text = "Abrir"; setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(38, 75, 125))
-            setOnClickListener { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
+            setOnClickListener { if (title.contains("3D Engine")) { startActivity(Intent(this@MainActivity, EditorActivity::class.java)) } else { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } } }
         })
         return box
     }
