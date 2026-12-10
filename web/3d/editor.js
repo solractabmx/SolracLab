@@ -12,7 +12,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;
 const transform=new TransformControls(camera,renderer.domElement);scene.add(transform.getHelper());
 transform.addEventListener("dragging-changed",e=>orbit.enabled=!e.value);
-transform.addEventListener("mouseUp",()=>{if(vertexPivot){updateEditedVertex();}else pushHistory();});
+transform.addEventListener("mouseUp",()=>{if(vertexPivot){updateEditedVertex();pushHistory();}else pushHistory();});
 scene.add(new THREE.HemisphereLight(0xffffff,0x33445e,2));
 const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,8,6);scene.add(key);
 scene.add(new THREE.GridHelper(20,20,0x39506f,0x26364e));
