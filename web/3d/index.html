@@ -2,25 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18"><title>SolracLab 3D Engine</title>
+<meta name="theme-color" content="#090d18"><title>SolracLab 3D Engine · Advanced Modeling</title>
 <link rel="stylesheet" href="editor.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<header class="top"><a href="../index.html" class="brand">SOLRACLAB <span>3D ENGINE</span></a><div class="top-actions"><span id="status">Motor listo</span><button id="exportBtn" class="primary">Exportar GLB</button></div></header>
+<header class="top"><a href="../index.html" class="brand">SOLRACLAB <span>3D ENGINE · 0.3.0</span></a><div class="top-actions"><span id="status">Advanced Modeling listo</span><button id="undoBtn">↶</button><button id="redoBtn">↷</button><button id="exportBtn" class="primary">Exportar GLB</button></div></header>
 <div class="workspace">
 <aside class="panel left">
 <h2>Crear objeto</h2><p class="hint">Geometría procedural</p>
-<div class="tools">
-<button data-shape="box">＋ Cubo</button><button data-shape="sphere">＋ Esfera</button><button data-shape="cylinder">＋ Cilindro</button><button data-shape="cone">＋ Cono</button><button data-shape="torus">＋ Toroide</button>
-</div>
+<div class="tools"><button data-shape="box">＋ Cubo</button><button data-shape="sphere">＋ Esfera</button><button data-shape="cylinder">＋ Cilindro</button><button data-shape="cone">＋ Cono</button><button data-shape="torus">＋ Toroide</button></div>
 <h2>Generador local</h2><p class="hint">Describe una forma básica en español.</p>
 <textarea id="prompt" rows="3" placeholder="Ej. crea una esfera azul"></textarea><button id="generateBtn" class="wide">Generar forma</button>
-<p class="hint small">La generación local interpreta formas y colores sencillos. La conexión a modelos generativos externos se añadirá mediante un backend seguro.</p>
+<p class="hint small">Generación procedural local. La IA generativa remota se conectará mediante un backend seguro.</p>
 <h2>Escena</h2><div id="objectList" class="object-list"><span class="hint">Sin objetos</span></div>
 </aside>
-<main class="viewport"><div id="viewport"></div><div class="viewport-label">VISTA 3D <span>Arrastra para orbitar · rueda para zoom</span></div><div class="toolbar"><button id="moveBtn" class="selected">Mover</button><button id="rotateBtn">Rotar</button><button id="scaleBtn">Escalar</button><button id="deleteBtn">Eliminar</button><button id="resetBtn">Restablecer vista</button></div></main>
-<aside class="panel right"><h2>Inspector</h2><p class="hint">Selecciona un objeto para editarlo.</p><div id="inspector" class="inspector"><span class="hint">Ningún objeto seleccionado</span></div><h2>Material</h2><label>Color<input id="colorInput" type="color" value="#65a5ff"></label><button id="applyColor" class="wide">Aplicar color</button><h2>Archivos</h2><label class="file-button">Importar GLB / GLTF<input id="importInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json"></label><p class="hint small">Exportación GLB con geometría y materiales. Las texturas externas de archivos GLTF pueden requerir sus archivos asociados.</p></aside>
-</div>
-<script type="module" src="editor.js"></script>
-</body></html>
+<main class="viewport"><div id="viewport"></div><div class="viewport-label">VISTA 3D <span>Arrastra para orbitar · rueda para zoom</span></div>
+<div class="toolbar"><button id="objectModeBtn" class="selected">Objeto</button><button id="vertexModeBtn">Vértices</button><button id="faceModeBtn">Caras</button><button id="moveBtn">Mover</button><button id="rotateBtn">Rotar</button><button id="scaleBtn">Escalar</button></div>
+<div class="toolbar secondary"><button id="extrudeBtn">Extruir cara</button><button id="subdivideBtn">Subdividir malla</button><button id="deleteBtn">Eliminar</button><button id="resetBtn">Centrar vista</button></div></main>
+<aside class="panel right"><h2>Inspector</h2><p class="hint">Selecciona un objeto para editarlo.</p><div id="inspector" class="inspector"><span class="hint">Ningún objeto seleccionado</span></div>
+<h2>Material</h2><label>Color<input id="colorInput" type="color" value="#65a5ff"></label><button id="applyColor" class="wide">Aplicar color</button>
+<h2>Archivos</h2><label class="file-button">Importar GLB / GLTF<input id="importInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json"></label><p class="hint small">El exportador incluye los objetos editables y sus materiales. Guarda una copia GLB antes de cerrar el proyecto.</p>
+<h2>Atajos</h2><p class="hint small">Ctrl+Z: deshacer<br>Ctrl+Y: rehacer<br>Supr: eliminar objeto<br>1: objeto · 2: vértices · 3: caras</p></aside>
+</div><script type="module" src="editor.js"></script></body></html>
